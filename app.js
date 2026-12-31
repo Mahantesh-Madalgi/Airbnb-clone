@@ -6,7 +6,7 @@ const rootDir = require("./utils/pathutil");
 const express = require("express");
 const {userRouter} = require("./routes/userRoute");
 const {hostRouter} = require("./routes/hostRoute");
-const mongo_url="mongodb://127.0.0.1:27017/airbnb_project"
+const mongo_url=process.env.MONGO_URI
 
 const app = express();
 app.set('view engine','ejs')
