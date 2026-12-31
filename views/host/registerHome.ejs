@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title><%=editing? "Edit Home" :"Register Home"%></title>
+    <link rel="stylesheet" href="/output.css">
+</head>
+<body>
+          <%- include('../partials/nav') %>
+
+    <form action="<%= editing ? '/host/home/edited' : '/host/home/register/submited' %>"
+    method="post" method="post" class="flex flex-col">
+    <div class="flex flex-col items-center m-10 border-2 shadow-2xl rounded-2xl border-gray-100 p-6">
+         <h1 class="text-3xl"> <%=editing? "Edit Your Home Details" :"Submit Your Details"%></h1> 
+       <input type="hidden" name="id" value="<%=editing ? home.id : '' %>">
+       <input type="text"
+        name="houseName" 
+        class=" bg-gray-100 p-1.5 rounded-lg m-2.5  text-black border border-gray-200 shadow-2xl w-100" 
+        placeholder="house name"
+        value="<%=editing ? home.houseName : '' %>"
+        >
+       <input type="text" 
+       name="address" 
+       class=" bg-gray-100 p-1.5 rounded-lg m-2.5  text-black border-gray-200 border shadow-2xl  w-100 " 
+       placeholder="Address"
+       value="<%=editing ? home.address : '' %>"
+       >
+       <input type="text" 
+       name="contact" 
+       class=" bg-gray-100 p-1.5 rounded-lg m-2.5  text-black border-gray-200 border shadow-2xl  w-100 " 
+       placeholder="Contact"
+       value="<%=editing ? home.contact : '' %>"
+       >
+       <input type="text" 
+       name="price" 
+       class=" bg-gray-100 p-1.5 rounded-lg m-2.5  text-black border-gray-200 border shadow-2xl  w-100 " 
+       placeholder="price"
+       value="<%=editing ? home.price : '' %>"
+
+       >
+       <input type="text" 
+       name="photourl" 
+       class=" bg-gray-100 p-1.5 rounded-lg m-2.5  text-black border-gray-200 border shadow-2xl  w-100 " 
+       placeholder="url"
+      value="<%=editing ? home.photourl : '' %>"
+
+       >
+       <button type="submit" class=" bg-red-300 p-1.5 rounded-lg m-2.5  text-black hover:bg-red-700 border-red-400 hover:text-white">submit</button>
+    </div>
+       
+    </form>
+</body>
+</html>

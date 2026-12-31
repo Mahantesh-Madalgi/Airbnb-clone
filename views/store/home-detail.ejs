@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/output.css">
+    <title>Home Details</title>
+</head>
+<body class="bg-gray-100">
+
+    <%- include('../partials/nav') %>
+
+    <div class="max-w-6xl mx-auto mt-10 p-6">
+
+        <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+
+            <div class="grid md:grid-cols-2">
+
+                <!-- Image -->
+                <div>
+                    <img
+                        src="<%= home.photourl %>"
+                        alt="<%= home.houseName %>"
+                        class="w-full h-[500px] object-cover">
+                </div>
+
+                <!-- Details -->
+                <div class="p-10 flex flex-col justify-between">
+
+                    <div>
+
+                        <h1 class="text-4xl font-bold text-gray-800">
+                            <%= home.houseName %>
+                        </h1>
+
+                        <p class="text-gray-500 mt-2 text-lg">
+                            📍 <%= home.address %>
+                        </p>
+
+                        <hr class="my-6">
+
+                        <div class="space-y-5">
+
+                            <div>
+                                <p class="text-gray-500 uppercase text-sm">
+                                    Price
+                                </p>
+
+                                <p class="text-3xl font-bold text-pink-600">
+                                    ₹ <%= home.price %> / night
+                                </p>
+                            </div>
+
+                            <div>
+                                <p class="text-gray-500 uppercase text-sm">
+                                    Contact
+                                </p>
+
+                                <p class="text-xl font-semibold">
+                                    <%= home.contact %>
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="flex gap-4 mt-10">
+
+                        <a href="/user/home/booking/<%= home.id%>"><button
+                            class="bg-red-400 hover:bg-rose-600 text-white px-8 py-3 rounded-xl font-semibold transition">
+                            Book Now
+                        </button></a>
+
+                       <form action="/user/home/favoritelist/<%= home.id %>" method="POST">
+    <button type="submit"
+        class="bg-red-400 p-1.5 rounded-lg m-2.5 text-white hover:bg-red-700">
+        Save
+    </button>
+</form>
+
+                         
+                        
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

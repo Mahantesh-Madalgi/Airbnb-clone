@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/output.css">
+</head>
+
+<body>
+    <%- include('../partials/nav') %>
+   
+    <div class=" flex justify-center flex-col items-center " > <h1 class="text-4xl m-2.5 mt-8">Welcome Host</h1>
+    <a href="/host/home/register"><button class=" bg-red-300 p-1.5 rounded-lg m-2.5  text-black hover:bg-red-700 border-red-400 hover:text-white">register new home</button></a>
+</div>
+
+<ul class="flex gap-2.5 justify-center m-12 flex-wrap">
+      <% homes.forEach(home=> { %>
+        <li class="border-2 border-rose-300 rounded-3xl p-10 m-1 shadow-2xl "> 
+          
+          <img class="w-2xs m-2 rounded-2xl" src="<%= home.photourl %>"
+          alt="<%= home.houseName %>" ><p class="text-2xl">house name: 
+            <%= home.houseName %>
+          </p>
+          <p>address: <%= home.address %>
+          </p>
+          <p>contact: <%= home.contact %>
+          </p>
+          <p>price: <%= home.price %>
+          </p>
+          <div >
+<a href="/user/home/home-details/<%= home.id%>"><button class="bg-red-400 p-1.5 rounded-lg m-2.5  text-white hover:bg-red-700 border-red-400 hover:text-white" >veiw details</button></a>
+<a href="/host/home/edithome/<%= home.id%>"><button class="bg-red-400 p-1.5 rounded-lg m-2.5  text-white hover:bg-red-700 border-red-400 w-25" onclick= "" >edit</button></a>
+<form action="/host/home/delete/<%= home.id%>" method="POST"><button class="bg-red-400 p-1.5 rounded-lg m-2.5  text-white hover:bg-red-700 border-red-400 w-25"  >delete</button></form>
+
+
+          
+         </button>
+          </div>
+          
+        </li>
+        <% }) %>
+          
+    </ul>
+   
+
+   
+</body>
+</html>

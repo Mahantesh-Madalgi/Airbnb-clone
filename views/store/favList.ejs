@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <link rel="stylesheet" href="/output.css" />
+    <title>favoritelist</title>
+</head>
+<body>
+  <%- include('../partials/nav') %>
+    <div class="flex justify-center flex-col items-center">
+
+      <h1 class="text-6xl m-2.5 mt-8 text-red-400 text-shadow-10xl">your favorites</h1>
+    </div>
+    <ul class="flex gap-2.5 justify-center m-12 flex-wrap">
+
+      <% favHomes.forEach(fhome=> { %>
+        <li class="border-2 border-rose-300 rounded-3xl p-10 m-1 shadow-2xl "> 
+          
+          <img class="w-2xs m-2 rounded-2xl" src="<%= fhome.homeid.photourl %>"
+          alt="<%= fhome.houseName %>" >
+          <p class="text-2xl">house name: 
+            <%= fhome.homeid.houseName %>
+          </p>
+          <p>address: <%= fhome.homeid.address %>
+          </p>
+          <p>price: <%= fhome.homeid.price %>
+          </p>
+          <div class=" flex justify-around m-2.5">
+
+<a href="/user/home/home-details/<%= fhome.id%>"><button class="bg-red-400 p-1.5 rounded-lg m-2.5  text-white hover:bg-red-700 border-red-400 hover:text-white"  >veiw details</button></a>
+
+          </div>
+          
+          
+        </li>
+        <% }) %>
+          
+    </ul>
+   
+</body>
+</html>
