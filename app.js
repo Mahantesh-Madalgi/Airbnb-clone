@@ -29,7 +29,7 @@ app.use((req, res, next) => {
 
 const port = process.env.PORT;
 
-mongoose.connect(mongo_url).then(()=>{
+mongoose.connect(process.env.MONGO_URI).then(()=>{
   console.log("db connected")
 app.listen(port, () => {
   console.log(`server is listening at http://localhost:${port}`);
